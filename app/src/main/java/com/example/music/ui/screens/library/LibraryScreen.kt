@@ -25,15 +25,12 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.music.data.local.SongEntity
@@ -70,7 +67,7 @@ fun LibraryScreen(
                 modifier = Modifier.fillMaxSize().padding(bottom = 96.dp),
                 contentAlignment = Alignment.Center
             ) {
-                androidx.compose.material3.CircularProgressIndicator(color = AppleRed)
+                CircularProgressIndicator(color = AppleRed)
             }
             songs.isNotEmpty() -> LazyColumn(
                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
@@ -84,10 +81,7 @@ fun LibraryScreen(
                 }
             }
             else -> Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(32.dp)
-                    .padding(bottom = 96.dp),
+                modifier = Modifier.fillMaxSize().padding(bottom = 96.dp),
                 contentAlignment = Alignment.Center
             ) {
                 Column(
@@ -138,7 +132,7 @@ private fun LibrarySongItem(
                 imageUrl = song.thumbnailUrl,
                 modifier = Modifier.size(52.dp)
             )
-            Column(modifier = Modifier.weight(1f)) {
+            Column(modifier = Modifier.fillMaxWidth().weight(1f)) {
                 Text(
                     text = song.title,
                     color = TextPrimary,
