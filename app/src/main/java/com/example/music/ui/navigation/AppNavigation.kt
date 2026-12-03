@@ -67,11 +67,11 @@ fun MusicAppNavigation() {
 
     Scaffold(
         bottomBar = { BottomNavigationBar(navController) }
-    ) { padding ->
+    ) { innerPadding ->
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(padding)
+                .padding(innerPadding)
         ) {
             NavHost(
                 navController = navController,
