@@ -34,10 +34,7 @@ class BrowseViewModel @Inject constructor(
     fun loadBrowseData() {
         viewModelScope.launch {
             _isLoading.value = true
-            // For now, reuse search with different queries
-            // In a real app with MusicKit, these would be dedicated endpoints
             try {
-                // These are placeholder - real implementation would use catalog charts/genres
                 repository.searchSongs("new releases").onSuccess { _newReleases.value = it }
                 repository.searchSongs("top charts").onSuccess { _charts.value = it }
                 repository.searchSongs("pop music").onSuccess { _genres.value = it }
