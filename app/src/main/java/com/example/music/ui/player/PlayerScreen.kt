@@ -1,4 +1,7 @@
 package com.example.music.ui.player
+
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.drag
 import androidx.compose.foundation.layout.Arrangement
@@ -11,7 +14,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
@@ -92,7 +94,8 @@ fun PlayerScreen(
             // Empty state
             Box(
                 modifier = Modifier
-                    .fillMaxSize(),
+                    .fillMaxSize()
+                    .weight(1f, fill = false),
                 contentAlignment = Alignment.Center
             ) {
                 Column(
@@ -133,18 +136,19 @@ fun PlayerScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 8.dp, vertical = 4.dp),
-                horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 IconButton(onClick = onClose) {
                     Icon(Icons.Default.KeyboardArrowDown, contentDescription = "Close", tint = TextPrimary)
                 }
+                Spacer(Modifier.weight(1f))
                 Text(
                     text = "Now Playing",
                     color = TextSecondary,
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Medium
                 )
+                Spacer(Modifier.weight(1f))
                 IconButton(onClick = { /* Options menu */ }) {
                     Icon(Icons.Default.MoreVert, contentDescription = "Options", tint = TextPrimary)
                 }
@@ -165,7 +169,7 @@ fun PlayerScreen(
                         text = "Playback error: $error",
                         color = PrimaryRed,
                         fontSize = 13.sp,
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().weight(1f),
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                     )
