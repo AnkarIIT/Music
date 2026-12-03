@@ -28,11 +28,11 @@ class HomeViewModel @Inject constructor(
     fun loadRecentSongs() {
         viewModelScope.launch {
             _isLoading.value = true
-            try {
-                _recentSongs.value = repository.getRecentSongs(20)
-            } finally {
-                _isLoading.value = false
-            }
+            repository.getRecentSongs(20)
+                .collect { songs ->
+                    _recentSongs.value = songs
+                }
+            _isLoading.value = false
         }
     }
 
