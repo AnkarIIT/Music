@@ -1,96 +1,81 @@
 package com.example.music.ui.theme
 
+import android.os.Build
+import android.graphics.RenderEffect
+import android.graphics.Shader
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.graphicsLayer
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asComposeRenderEffect
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 
-// ============================================================
-// Color Schemes (Apple Music) - Compatible with Compose 1.6.1
-// ============================================================
-
-private val DarkColorScheme = darkColorScheme(
-    primary = PrimaryRed,                    // #F82C44 - brand red
-    secondary = AppleBlue,                   // #0091FF - links, CTAs
-    tertiary = AppleBlue,                    // Same as secondary
-    background = DarkBackground,             // #262628
-    surface = DarkSurface,                   // #1C1C1E
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = DarkOnBackground,         // #FFFFFF
-    onSurface = DarkOnSurface,               // #EBEBF5
-    onSurfaceVariant = DarkSecondaryLabel,   // 60% white
-    outline = DarkOutline,                   // #545458
-    inverseSurface = LightSurface,
-    inverseOnSurface = LightOnSurface,
-    inversePrimary = AppleRed
-)
-
-private val LightColorScheme = lightColorScheme(
-    primary = PrimaryRedLight,               // #FF3B30
-    secondary = AppleBlueLight,              // #0088FF
-    tertiary = AppleBlueLight,
-    background = LightBackground,            // #F5F5F7
-    surface = LightSurface,                  // #FFFFFF
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = LightOnBackground,        // #000000
-    onSurface = LightOnSurface,              // #3C3C43
-    onSurfaceVariant = LightSecondaryLabel,  // 60% black
-    outline = LightOutline,                  // #79747E
-    inverseSurface = DarkSurface,
-    inverseOnSurface = DarkOnSurface,
-    inversePrimary = AppleRedSystem
-)
-
-// ============================================================
-// Main Theme
-// ============================================================
-
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MusicAppTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit
 ) {
     val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
-    val typography = Typography
-
-    // Force status bar / nav bar colors for edge-to-edge
-    SideEffect {
-        // This runs on composition; actual system bar styling is in MainActivity
-    }
-
     MaterialTheme(
         colorScheme = colorScheme,
-        typography = typography,
+        typography = Typography,
         content = content
     )
 }
 
 /**
- * Glassmorphic Surface - simplified for Compose 1.6.x
- * Uses simple semi-transparent background for all API levels.
+ * A custom Surface that provides a glassmorphic effect.
+ * Uses RenderEffect.blur for API 31+ (Android 12+), falls back to semi-transparent background for older devices.
  */
 @Composable
 fun GlassmorphicSurface(
-    modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier,
+    modifier: Modifier = Modifier,
+    blurRadius: Int = 20,
     content: @Composable () -> Unit
 ) {
-    androidx.compose.foundation.layout.Box(
-        modifier = modifier
-            .background(GlassWhite)
-            .border(1.dp, GlassWhiteStrong, androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
-    ) {
-        content()
+    val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
+    val glassColor = if (isDark) DarkAppleMaterialStroke else LightAppleMaterialStroke
+    val glassStroke = if (isDark) DarkAppleMaterialStroke.copy(alpha = 0.5f) else LightAppleMaterialStroke.copy(alpha = 0.5f)
+
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        Box(
+            modifier = modifier
+                .graphicsLayer {
+                    renderEffect = RenderEffect.createBlurEffect(
+                        blurRadius.dp.toPx(),
+                        blurRadius.dp.toPx(),
+                        Shader.TileMode.CLAMP
+                    ).asComposeRenderEffect()
+                }
+                .background(glassColor)
+                .border(1.dp, glassStroke, RoundedCornerShape(16.dp))
+        ) {
+            content()
+        }
+    } else {
+        // Fallback for older devices - no background blur, just semi-transparent
+        Box(
+            modifier = modifier
+                .background(glassColor.copy(alpha = 0.3f))
+                .border(1.dp, glassStroke, RoundedCornerShape(16.dp))
+        ) {
+            content()
+        }
     }
 }
 
@@ -99,19 +84,22 @@ fun GlassmorphicSurface(
  */
 @Composable
 fun GlassmorphicCard(
-    modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier,
+    modifier: Modifier = Modifier,
     elevation: androidx.compose.material3.CardElevation = androidx.compose.material3.CardDefaults.cardElevation(
         defaultElevation = 0.dp
     ),
-    content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit
+    content: @Composable () -> Unit
 ) {
+    val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
+    val glassColor = if (isDark) DarkAppleMaterialStroke else LightAppleMaterialStroke
+
     androidx.compose.material3.Card(
         modifier = modifier,
         colors = androidx.compose.material3.CardDefaults.cardColors(
-            containerColor = GlassWhite
+            containerColor = glassColor
         ),
         elevation = elevation,
-        shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(16.dp),
         content = content
     )
 }
@@ -120,11 +108,85 @@ fun GlassmorphicCard(
  * Apple-style rounded corner shapes
  */
 object AppleShapes {
-    val Xs = androidx.compose.foundation.shape.RoundedCornerShape(3.dp)    // Tiny badges
-    val Small = androidx.compose.foundation.shape.RoundedCornerShape(5.dp) // Mini player thumb, chips
-    val Medium = androidx.compose.foundation.shape.RoundedCornerShape(7.dp) // Standard cards, buttons
-    val Large = androidx.compose.foundation.shape.RoundedCornerShape(10.dp) // Medium cards
-    val XLarge = androidx.compose.foundation.shape.RoundedCornerShape(14.dp) // Large cards
-    val XXLarge = androidx.compose.foundation.shape.RoundedCornerShape(24.dp) // Now Playing artwork
-    val Pill = androidx.compose.foundation.shape.RoundedCornerShape(9999.dp) // Full pill
+    val Xs = RoundedCornerShape(3.dp)    // Tiny badges
+    val Small = RoundedCornerShape(5.dp) // Mini player thumb, chips
+    val Medium = RoundedCornerShape(7.dp) // Standard cards, buttons
+    val Large = RoundedCornerShape(10.dp) // Medium cards
+    val XLarge = RoundedCornerShape(14.dp) // Large cards
+    val XXLarge = RoundedCornerShape(24.dp) // Now Playing artwork
+    val Pill = RoundedCornerShape(9999.dp) // Full pill
 }
+
+// ============================================================
+// Color Schemes (Apple Music) - using only stable Material3 ColorScheme parameters
+// ============================================================
+
+private val DarkColorScheme = darkColorScheme(
+    primary = PrimaryRed,                    // #F82C44 - brand red
+    secondary = AppleBlue,                   // #0091FF - links, CTAs
+    tertiary = AppleBlue,                    // Same as secondary
+    background = DarkBackground,             // #262628
+    surface = DarkSurface,                   // #1C1C1E
+    surfaceVariant = DarkSurfaceVariant,     // #2C2C2E
+    onPrimary = Color.White,
+    onSecondary = Color.White,
+    onTertiary = Color.White,
+    onBackground = DarkOnBackground,         // #FFFFFF
+    onSurface = DarkOnSurface,               // #EBEBF5
+    onSurfaceVariant = DarkSecondaryLabel,   // 60% white
+    outline = DarkOutline,                   // #545458
+    outlineVariant = DarkSeparator,          // #38383A
+    primaryContainer = PrimaryRed.copy(alpha = 0.15f),
+    secondaryContainer = AppleBlue.copy(alpha = 0.15f),
+    tertiaryContainer = AppleBlue.copy(alpha = 0.15f),
+    onPrimaryContainer = PrimaryRed,
+    onSecondaryContainer = AppleBlue,
+    onTertiaryContainer = AppleBlue,
+    error = PrimaryRedLight,
+    onError = Color.White,
+    errorContainer = PrimaryRedLight.copy(alpha = 0.15f),
+    onErrorContainer = PrimaryRedLight,
+    scrim = Color.Black,
+    shadow = Color.Black,
+    inverseSurface = LightSurface,
+    inverseOnSurface = LightOnSurface,
+    inversePrimary = PrimaryRed
+)
+
+private val LightColorScheme = lightColorScheme(
+    primary = PrimaryRedLight,               // #FF3B30
+    secondary = AppleBlueLight,              // #0088FF
+    tertiary = AppleBlueLight,
+    background = LightBackground,            // #F5F5F7
+    surface = LightSurface,                  // #FFFFFF
+    surfaceVariant = LightSurfaceVariant,    // #EFEFF4
+    onPrimary = Color.White,
+    onSecondary = Color.White,
+    onTertiary = Color.White,
+    onBackground = LightOnBackground,        // #000000
+    onSurface = LightOnSurface,              // #3C3C43
+    onSurfaceVariant = LightSecondaryLabel,  // 60% black
+    outline = LightOutline,                  // #79747E
+    outlineVariant = LightSeparator,         // #EFEFEF
+    primaryContainer = PrimaryRedLight.copy(alpha = 0.15f),
+    secondaryContainer = AppleBlueLight.copy(alpha = 0.15f),
+    tertiaryContainer = AppleBlueLight.copy(alpha = 0.15f),
+    onPrimaryContainer = PrimaryRedLight,
+    onSecondaryContainer = AppleBlueLight,
+    onTertiaryContainer = AppleBlueLight,
+    error = PrimaryRedLight,
+    onError = Color.White,
+    errorContainer = PrimaryRedLight.copy(alpha = 0.15f),
+    onErrorContainer = PrimaryRedLight,
+    scrim = Color.Black,
+    shadow = Color.Black,
+    inverseSurface = DarkSurface,
+    inverseOnSurface = DarkOnSurface,
+    inversePrimary = PrimaryRedLight
+)
+
+// ============================================================
+// Inter Font Family (SF Pro substitute)
+// ============================================================
+
+private val InterFontFamily = FontFamily.Default
