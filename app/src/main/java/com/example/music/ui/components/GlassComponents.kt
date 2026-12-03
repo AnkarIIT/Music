@@ -5,16 +5,13 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -29,6 +26,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
@@ -49,6 +47,7 @@ import com.example.music.ui.theme.TextSecondary
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import com.example.music.R
+
 @Composable
 fun CircularAlbumArt(
     imageUrl: String,
@@ -58,6 +57,7 @@ fun CircularAlbumArt(
     Box(
         modifier = modifier
             .aspectRatio(1f)
+            .shadow(20.dp, CircleShape)
             .clip(CircleShape)
             .border(2.dp, GlassWhiteStrong, CircleShape)
     ) {
@@ -87,6 +87,7 @@ fun TrendingPlaylistCard(
         modifier = modifier
             .width(160.dp)
             .height(220.dp)
+            .fillMaxWidth()
             .clip(RoundedCornerShape(24.dp))
             .padding(12.dp),
         colors = CardDefaults.cardColors(containerColor = GlassWhite),
@@ -130,24 +131,24 @@ fun TrendingPlaylistCard(
 
 @Composable
 fun GlassBottomNavigation(
-    modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier,
-    content: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit
+    modifier: Modifier = Modifier,
+    content: @Composable RowScope.() -> Unit
 ) {
-    androidx.compose.foundation.layout.Box(
+    Box(
         modifier = modifier
             .fillMaxWidth()
             .height(80.dp)
             .background(
-                androidx.compose.ui.graphics.Brush.verticalGradient(
-                    colors = listOf(androidx.compose.ui.graphics.Color.Transparent, androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.5f))
+                Brush.verticalGradient(
+                    colors = listOf(Color.Transparent, Color.Black.copy(alpha = 0.5f))
                 )
             )
             .padding(horizontal = 24.dp)
     ) {
-        androidx.compose.foundation.layout.Row(
-            modifier = androidx.compose.ui.Modifier.fillMaxSize(),
-            horizontalArrangement = androidx.compose.foundation.layout.Arrangement.SpaceBetween,
-            verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
+        Row(
+            modifier = Modifier.fillMaxSize(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
         ) {
             content()
         }
