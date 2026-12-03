@@ -125,7 +125,7 @@ fun SearchScreen(
                 modifier = Modifier.fillMaxSize().padding(bottom = 96.dp),
                 contentAlignment = Alignment.Center
             ) {
-                androidx.compose.material3.CircularProgressIndicator(color = AppleRed)
+                CircularProgressIndicator(color = AppleRed)
             }
             searchResults.isNotEmpty() -> LazyColumn(
                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
