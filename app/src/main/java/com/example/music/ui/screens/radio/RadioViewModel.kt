@@ -29,8 +29,8 @@ class RadioViewModel @Inject constructor(
         viewModelScope.launch {
             _isLoading.value = true
             try {
-                // Placeholder - would use personal stations API in MusicKit
-                repository.searchSongs("apple music radio").onSuccess { _stations.value = it }
+                repository.searchSongs("apple music radio")
+                    .onSuccess { _stations.value = it }
             } finally {
                 _isLoading.value = false
             }
