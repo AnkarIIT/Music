@@ -1,6 +1,5 @@
 package com.example.music.ui.screens.browse
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,8 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -52,13 +49,6 @@ import com.example.music.ui.theme.TextPrimary
 import com.example.music.ui.theme.TextSecondary
 import kotlinx.coroutines.delay
 import androidx.navigation.NavController
-import coil.compose.AsyncImage
-import coil.request.ImageRequest
-import com.example.music.R
-import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.draw.clip
 
 @Composable
 fun BrowseScreen(
@@ -86,12 +76,10 @@ fun BrowseScreen(
 
         if (isLoading && newReleases.isEmpty() && charts.isEmpty() && genres.isEmpty()) {
             Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(bottom = 96.dp),
+                modifier = Modifier.fillMaxSize().padding(bottom = 96.dp),
                 contentAlignment = Alignment.Center
             ) {
-                androidx.compose.material3.CircularProgressIndicator(color = AppleRed)
+                CircularProgressIndicator(color = AppleRed)
             }
         } else {
             LazyColumn(
@@ -196,7 +184,6 @@ private fun HorizontalSongList(
     }
 }
 
-@Suppress("INTERNAL_API_USAGE")
 @Composable
 private fun BrowseSongCard(
     song: SongResult,
@@ -216,18 +203,13 @@ private fun BrowseSongCard(
         Column {
             // Artwork
             AsyncImage(
-                model = ImageRequest.Builder(LocalContext.current)
-                    .data(song.thumbnailUrl)
-                    .crossfade(true)
-                    .placeholder(R.drawable.placeholder_album_art)
-                    .error(R.drawable.placeholder_album_art)
-                    .build(),
+                model = song.thumbnailUrl,
                 contentDescription = song.title,
                 modifier = Modifier
                     .fillMaxWidth()
                     .aspectRatio(1f)
                     .clip(RoundedCornerShape(16.dp)),
-                contentScale = ContentScale.Crop
+                contentScale = androidx.compose.ui.layout.ContentScale.Crop
             )
             Spacer(Modifier.height(12.dp))
             // Title
