@@ -1,16 +1,12 @@
 package com.example.music.ui.features.lyrics
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -110,7 +106,7 @@ fun LyricsView(
             val isActive = index == activeIndex
             val alpha by animateFloatAsState(if (isActive) 1f else 0.5f)
             val scale by animateFloatAsState(if (isActive) 1.2f else 1f)
-            val color = if (isActive) TextPrimary else TextSecondary
+            val color by animateColorAsState(if (isActive) TextPrimary else TextSecondary)
 
             Text(
                 text = line.text,
