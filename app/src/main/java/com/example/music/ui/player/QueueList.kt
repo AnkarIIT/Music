@@ -1,4 +1,5 @@
 package com.example.music.ui.player
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
@@ -10,11 +11,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.PlayArrow
@@ -41,7 +40,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.zIndex
 import coil.compose.AsyncImage
 import com.example.music.data.remote.SongResult
 import com.example.music.ui.theme.AppleRed
@@ -83,8 +81,8 @@ fun QueueList(
 
             val itemModifier = Modifier
                 .fillMaxWidth()
-                .zIndex(if (isDragging) 1f else 0f)
                 .graphicsLayer {
+                    zIndex = if (isDragging) 1f else 0f
                     translationY = if (isDragging) dragOffset else 0f
                 }
                 .then(
@@ -169,7 +167,7 @@ private fun QueueRow(
             contentScale = ContentScale.Crop
         )
 
-        Column(modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.fillMaxWidth().weight(1f)) {
             Text(
                 text = song.title,
                 color = if (isCurrent) AppleRed else TextPrimary,
